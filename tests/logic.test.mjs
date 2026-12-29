@@ -12,7 +12,7 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const src = html.match(/<script type="text\/babel">([\s\S]*?)<\/script>/)[1];
 const { code } = await transform(src, { loader: 'jsx' });
 const EXPORTS = ['SHAS', 'TOTAL_AMUDIM', 'TRACTATE_BY_NAME', 'amudList', 'amudCount', 'hasAmud', 'dafYomiList', 'getTodayDafYomi', 'hebrewBirthdayAtAge',
-  'migrateKeys', 'mergeInto', 'isMishnaStart', 'isGemaraStart', 'mergeJournal', 'mergeStreak', 'amudSeq', 'hebNum', 'cleanChapName', 'calcStreak', 'parseLocalDate', 'READER_ENDS_A'];
+  'migrateKeys', 'mergeInto', 'isMishnaStart', 'isGemaraStart', 'mergeJournal', 'mergeStreak', 'amudSeq', 'hebNum', 'cleanChapName', 'calcStreak', 'parseLocalDate', 'READER_ENDS_A', 'nextAmudim', 'amudKey'];
 const ctx = {
   React: { useState: () => [], useEffect() {}, useRef: () => ({}), useMemo: f => f(), createElement() {}, Fragment: 'F', useLayoutEffect() {} },
   ReactDOM: { createRoot: () => ({ render() {} }) },
@@ -87,4 +87,17 @@ test('amudSeq / hebNum / cleanChapName', () => {
   assert.equal(X.hebNum(2), 'ב׳');
   assert.equal(X.cleanChapName('פרק ראשון - מאימתי'), 'מאימתי');
   assert.equal(X.cleanChapName('פרק ב׳ היה קורא'), 'היה קורא');
+});
+test('nextAmudim: most recently marked unfinished tractate first, next amud after the last mark', () => {
+  const mk = (...ks) => Object.fromEntries(ks.map(([t, d, a]) => [X.amudKey(t, d, a), true]));
+  const next = (l, n = 2) => JSON.stringify(X.nextAmudim(l, n).map(x => [x.tractate, x.daf, x.amud]));
+  assert.equal(next({}), '[]');
+  assert.equal(next(mk(['שבת', 2, 'א'], ['שבת', 2, 'ב'], ['פסחים', 5, 'א'])), '[["פסחים",5,"ב"],["שבת",3,"א"]]');
+  // השלמת עמוד שדולג לא מחזירה אחורה, אלא קופצת לעמוד הבא שלא נלמד
+  assert.equal(next(mk(['שבת', 2, 'א'], ['שבת', 3, 'א'], ['שבת', 2, 'ב'])), '[["שבת",3,"ב"]]');
+  // סוף המסכת סומן אבל נשאר חור — חוזרים אליו; מסכת שהושלמה ומפתח לא מוכר — לא מוצגים
+  assert.equal(next(mk(['הוריות', 14, 'א'])), '[["הוריות",2,"א"]]');
+  const full = Object.fromEntries(X.amudList(X.TRACTATE_BY_NAME['הוריות']).map(([d, a]) => [X.amudKey('הוריות', d, a), true]));
+  assert.equal(next({ ...mk(['תמיד', 33, 'א']), ...full, 'xx||1||א': true }), '[["תמיד",33,"ב"]]');
+  assert.equal(next(mk(['שבת', 2, 'א'], ['פסחים', 2, 'א'], ['יומא', 2, 'א'])), '[["יומא",2,"ב"],["פסחים",2,"ב"]]');
 });

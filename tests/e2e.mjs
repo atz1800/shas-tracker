@@ -104,6 +104,33 @@ console.log('— main');
   ok(await p.isVisible('text=כניסה עם Google'), 'back at login after sign-out');
   await p.context().close();
 }
+console.log('— continue button, touch targets, mobile header');
+{ const learned = { ...learnedB }; for (const a of ['א','ב']) learned['שבת||2||' + a] = true;
+  const { p, logs } = await open({ data: { ...baseData, 'shas-learned': JSON.stringify(learned) } });
+  const btns = () => p.$$eval('.next-btn', b => b.map(x => x.textContent.trim()));
+  ok((await btns()).join() === '✓ למדתי שבת ג׳ ע״א,✓ למדתי ברכות ז׳ ע״א', 'two last tractates: ' + await btns());
+  await p.click('.next-btn >> nth=1'); await p.waitForTimeout(150);
+  ok((await btns()).join() === '✓ למדתי שבת ג׳ ע״א,✓ למדתי ברכות ז׳ ע״ב', 'marked, button order stays put: ' + await btns());
+  ok((await p.textContent('.thdr')).includes('11/125'), 'count went up');
+  ok(await p.evaluate(() => document.querySelector('.toast').offsetHeight < 80), 'toast is not squashed');
+  await p.click('.toast >> text=ביטול'); await p.waitForTimeout(150);
+  ok((await p.textContent('.thdr')).includes('10/125') && !(await p.isVisible('.toast')), 'undo restores');
+  ok(await p.evaluate(() => { const w = window.__writes.filter(x => x['shas-learned']).at(-1); return !w['shas-learned'].includes('ברכות||7||'); }), 'undo saved to cloud');
+  await p.click('.thdr-btn >> nth=0'); await p.click('text=סמן טווח'); await p.waitForTimeout(150);
+  // שטח הלחיצה בפועל (כולל ה-::after של .tap): לפחות 40px גובה. קישורים בתוך משפט וכותרת הכרטיס (כולה לחיצה) — פטורים
+  const small = await p.evaluate(() => [...document.querySelectorAll('button, a, select, input, [role=button]')].filter(e => {
+    const r = e.getBoundingClientRect(), extra = e.matches('.tap, .mbtn') ? 8 : 0; return r.width && !e.matches('.thdr-btn') && r.height + extra < 40; }).map(e => e.textContent.slice(0, 20) + ' ' + Math.round(e.getBoundingClientRect().height)));
+  ok(!small.length, 'touch targets ≥ 40px: ' + small.slice(0, 5));
+  const lab = await p.$$eval('.tab-label', l => l.filter(x => x.getBoundingClientRect().width > 0).length);
+  ok(lab === 3, 'tab labels visible on mobile');
+  await p.evaluate(() => window.scrollTo(0, 900)); await p.waitForTimeout(150);
+  const vis = await p.evaluate(() => { const h = document.querySelector('.hdr').getBoundingClientRect(), t = document.querySelector('[role=tablist]').getBoundingClientRect(); return [h.bottom, t.top]; });
+  ok(vis[0] < 60 && vis[1] >= 0, 'only the tabs stay stuck when scrolling: ' + vis);
+  for (const w of [320, 360, 768]) { await p.setViewportSize({ width: w, height: 800 }); await p.waitForTimeout(100);
+    ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll at ' + w); }
+  await axe(p, 'continue');
+  ok(!logs.length, 'no errors ' + logs.join(';')); await p.context().close(); }
+
 console.log('— sign-out clears Firestore cache (calls before reload)');
 { const { p } = await open({ data: baseData });
   await p.evaluate(() => { const r = location.reload.bind(location); window.__reloads = 0; });
@@ -198,6 +225,8 @@ ok(await p.isVisible('[role=dialog]') && !(await p.isVisible('[role=region][aria
 await p.click('text=ביאור בלבד'); await p.waitForTimeout(300);
 const top = await p.textContent('[aria-label="ביאור שטיינזלץ"]');
 if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/st-only.png' });
+const rs = await p.evaluate(() => [...document.querySelectorAll('[role=dialog] button')].filter(b => { const r = b.getBoundingClientRect(); return r.width && r.height < 36; }).map(b => b.textContent.slice(0, 25)));
+ok(!rs.length, 'reader buttons ≥ 36px: ' + rs);
 ok(top.includes('ביאור 22b') && !(await p.isVisible('[aria-label="טקסט הגמרא"]')), 'Steinsaltz-only shows explanation full screen');
 ok(await p.isVisible('text=סיימתי את דף כ״ב ע״ב'), 'mark-learned button still there in Steinsaltz-only');
 await p.keyboard.press('Escape'); await p.waitForTimeout(200);

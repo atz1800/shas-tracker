@@ -69,12 +69,12 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Heebo', sans-serif; background: #f2f5fc; }
-.amud-cell { width:44px; height:40px; border-radius:7px; border:1.5px solid #d8e0f0; background:#fff; display:flex; align-items:center; justify-content:center; flex-direction:column; cursor:pointer; transition:all 0.12s; user-select:none; position:relative; gap:1px; box-shadow:0 1px 3px rgba(30,45,90,0.06); }
+.amud-cell { width:44px; height:44px; border-radius:7px; border:1.5px solid #d8e0f0; background:#fff; display:flex; align-items:center; justify-content:center; flex-direction:column; cursor:pointer; transition:all 0.12s; user-select:none; position:relative; gap:1px; box-shadow:0 1px 3px rgba(30,45,90,0.06); }
 @media (hover: hover) { .amud-cell:hover { border-color:#4a67c8; background:#eef1ff; transform:scale(1.08); z-index:2; } }
 .amud-cell.learned { background:#dde6ff; border-color:#4a67c8; box-shadow:0 1px 5px rgba(74,103,200,0.18); }
 .amud-cell.flash { transform:scale(1.22); background:#b8caff; }
 .daf-num { font-size:0.75rem; font-weight:700; color:#1e2d5a; line-height:1; font-family:'Frank Ruhl Libre',serif; }
-.amud-letter { font-size:0.6rem; color:#5f6e8e; line-height:1; }
+.amud-letter { font-size:0.72rem; color:#5f6e8e; line-height:1; }
 .amud-cell.learned .daf-num { color:#2e4080; }
 .amud-cell.learned .amud-letter { color:#4a67c8; }
 .amud-cell.review-mode { border-color:#a78bfa !important; background:#f5f3ff !important; }
@@ -89,7 +89,7 @@ body { font-family: 'Heebo', sans-serif; background: #f2f5fc; }
 [role="dialog"] big { font-size:1em; font-weight:700; color:#8a6000; }
 .thdr-btn { background:none; border:none; padding:0; margin:0; font:inherit; color:inherit; cursor:pointer; text-align:right; display:flex; align-items:center; gap:0.3rem; }
 .safe-top { padding-top: env(safe-area-inset-top); }
-.toast { position:fixed; bottom:calc(1rem + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); z-index:1000; max-width:min(92vw, 520px); border-radius:10px; padding:0.65rem 1rem; font-family:'Heebo',sans-serif; font-size:0.85rem; font-weight:600; box-shadow:0 6px 24px rgba(0,0,0,0.25); display:flex; gap:0.7rem; align-items:center; }
+.toast { position:fixed; bottom:calc(1rem + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); z-index:1000; width:max-content; max-width:min(92vw, 520px); border-radius:10px; padding:0.65rem 1rem; font-family:'Heebo',sans-serif; font-size:0.85rem; font-weight:600; box-shadow:0 6px 24px rgba(0,0,0,0.25); display:flex; gap:0.7rem; align-items:center; }
 .thdr:hover { background:#f5f7ff; }
 input:focus:not(:focus-visible), textarea:focus:not(:focus-visible) { outline:none; }
 input:focus-visible, textarea:focus-visible { outline: 2px solid #4a67c8; outline-offset: 1px; }
@@ -100,15 +100,23 @@ input:focus-visible, textarea:focus-visible { outline: 2px solid #4a67c8; outlin
 .entry-actions { opacity:0; transition:opacity 0.15s; display:flex; gap:0.4rem; }
 .entry-actions:focus-within { opacity:1; }
 @media (hover: none) { .entry-actions { opacity:0.75; } }
-.entry-btn { background:none; border:none; cursor:pointer; font-size:0.8rem; padding:0.35rem 0.5rem; border-radius:4px; color:#5f6e8e; transition:all 0.12s; }
+.entry-btn { background:none; border:none; cursor:pointer; font-size:0.95rem; min-width:40px; min-height:40px; border-radius:4px; color:#5f6e8e; transition:all 0.12s; }
 .entry-btn:hover { background:#eef1ff; color:#3a4f7a; }
 .entry-btn.del:hover { background:#fff0f0; color:#8b2020; }
-.mbtn { padding:0.3rem 0.75rem; border-radius:99px; cursor:pointer; font-family:'Heebo',sans-serif; font-size:0.72rem; font-weight:500; transition:all 0.15s; border: none; display:inline-flex; align-items:center; gap:0.3rem; }
+.mbtn { padding:0.3rem 0.75rem; min-height:36px; position:relative; border-radius:99px; cursor:pointer; font-family:'Heebo',sans-serif; font-size:0.78rem; font-weight:500; transition:all 0.15s; border: none; display:inline-flex; align-items:center; gap:0.3rem; }
 .tab-btn { padding:0.5rem 1.1rem; border:none; background:transparent; cursor:pointer; font-family:'Heebo',sans-serif; font-size:0.88rem; font-weight:500; border-bottom:2px solid transparent; transition:all 0.15s; }
-@media (max-width: 500px) {
-  .tab-label { display: none; }
-  .tab-btn { padding: 0.5rem 0.6rem; }
-  .top-actions span, .top-actions button { font-size: 0.68rem !important; padding: 0.3rem 0.45rem !important; }
+/* שטח לחיצה: הכפתור נראה בגובה 36px, ובפועל אפשר ללחוץ עליו בגובה 44px */
+.tap { min-height:36px; position:relative; display:inline-flex; align-items:center; justify-content:center; }
+.tap::after, .mbtn::after { content:''; position:absolute; inset:-4px 0; }
+.hdr { position:sticky; top:0; z-index:100; }
+.q-short { display:none; }
+@media (max-width: 1000px) { .q-line { display:none !important; } .q-short { display:inline; } }
+@media (max-width: 600px) {
+  /* בנייד רק שורת הלשוניות נשארת דבוקה; שאר הכותרת נגללת (--fold נמדד ב-App) */
+  .hdr { top:calc(env(safe-area-inset-top) - var(--fold, 0px)); }
+  .hdr-notch { position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top); background:#1a2d6e; z-index:101; }
+  .tab-btn { padding:0.35rem 0.55rem; min-height:48px; font-size:0.75rem; flex-direction:column; justify-content:center; gap:0.15rem !important; }
+  .top-actions .uname { display:none; }
 }
 </style>
 </head>
@@ -233,6 +241,22 @@ function migrateKeys(obj) {
   }
   return out || obj;
 }
+function amudName(d, a) { return hebNum(d) + ' ע״' + a; }
+// העמוד הבא ללימוד במסכתות שבאמצע, מהאחרונה שסומנה. המפתחות ב-learned נשמרים לפי סדר הסימון.
+// העמוד הבא = הראשון שלא נלמד אחרי הסימון האחרון במסכת (ואם אין — הראשון שלא נלמד בכלל)
+function nextAmudim(learned, max) {
+  const out = [], seen = new Set(), keys = Object.keys(learned);
+  for (let i = keys.length - 1; i >= 0 && out.length < max; i--) {
+    const [name, d, a] = keys[i].split('||'), t = TRACTATE_BY_NAME[name];
+    if (!t || seen.has(name)) continue;
+    seen.add(name);
+    const list = amudList(t), pos = list.findIndex(([dd, aa]) => dd === +d && aa === a);
+    const free = ([dd, aa]) => !learned[amudKey(name, dd, aa)];
+    const next = list.slice(pos + 1).find(free) || list.find(free);
+    if (next) out.push({ tractate: name, daf: next[0], amud: next[1] });
+  }
+  return out;
+}
 function today() { return new Date().toLocaleDateString('he-IL', { day:'numeric', month:'numeric', year:'numeric' }); }
 
 const DAF_YOMI_ORDER = ['ברכות','שבת','עירובין','פסחים','שקלים','יומא','סוכה','ביצה','ראש השנה','תענית','מגילה','מועד קטן','חגיגה','יבמות','כתובות','נדרים','נזיר','סוטה','גיטין','קידושין','בבא קמא','בבא מציעא','בבא בתרא','סנהדרין','מכות','שבועות','עבודה זרה','הוריות','זבחים','מנחות','חולין','בכורות','ערכין','תמורה','כריתות','מעילה','תמיד','נידה'];
@@ -281,7 +305,8 @@ function getTodayDafYomi() {
 }
 
 // הודעה קצרה למשתמש (במקום alert) — מוצגת ע״י App
-function toast(text, kind = 'error') { window.dispatchEvent(new CustomEvent('shas-toast', { detail: { text, kind } })); }
+// undo: פונקציה לביטול הפעולה — מציגה כפתור ״ביטול״
+function toast(text, kind = 'error', undo) { window.dispatchEvent(new CustomEvent('shas-toast', { detail: { text, kind, undo } })); }
 
 // allowWipe: מחיקה מכוונת של המשתמש (למשל מחיקת הרשומה האחרונה ביומן) — מצורף אישור שכללי האבטחה מזהים,
 // כדי שההגנה מפני דריסה בערך ריק לא תחסום מחיקה אמיתית
@@ -812,7 +837,7 @@ function Reader({ tractate, bookmark, start, onPos, onStop, learned, onToggleAmu
   const amudDone = a => learned[amudKey(tractate, parseInt(a, 10), a.endsWith('b') ? 'ב' : 'א')];
   const toggleDone = a => onToggleAmud(tractate, parseInt(a, 10), a.endsWith('b') ? 'ב' : 'א');
   const chapStartsAt = (a, k) => chapters && chapters.find(c => c.start === a && chapSeg(c) === k);
-  const btn = { background:'rgba(255,255,255,0.12)', border:'1px solid rgba(255,255,255,0.22)', borderRadius:8, color:'#e8f0ff', fontFamily:"'Heebo',sans-serif", fontSize:'0.8rem', padding:'0.3rem 0.6rem', cursor:'pointer', whiteSpace:'nowrap' };
+  const btn = { background:'rgba(255,255,255,0.12)', border:'1px solid rgba(255,255,255,0.22)', borderRadius:8, color:'#e8f0ff', fontFamily:"'Heebo',sans-serif", fontSize:'0.8rem', padding:'0.3rem 0.6rem', minHeight:40, minWidth:40, cursor:'pointer', whiteSpace:'nowrap' };
   const chapHeading = c => (
     <div style={{ textAlign:'center', margin:'0.8rem 0 0.6rem', fontFamily:"'Frank Ruhl Libre',serif" }}>
       <div style={{ fontSize:'0.8rem', color:'#8a6000', fontWeight:600, fontFamily:"'Heebo',sans-serif" }}>פרק {hebNum(c.n)}</div>
@@ -833,7 +858,7 @@ function Reader({ tractate, bookmark, start, onPos, onStop, learned, onToggleAmu
     if (!seq.includes(a)) return <span key={side} style={{ flex:1 }} />;
     return (
       <button key={side} onClick={() => jumpTo(a, 1)} aria-label={amudLabel(a) + (done ? ' (נלמד)' : '')}
-        style={{ flex:1, border: cur ? '2px solid #2a40a0' : '1px solid #d8e0f0', background: done ? '#e3f4ec' : '#fff', color: done ? '#1a7a50' : '#3a4f7a', borderRadius:6, fontSize:'0.72rem', fontWeight: cur ? 800 : 600, padding:'0.22rem 0', cursor:'pointer', fontFamily:"'Heebo',sans-serif" }}>
+        style={{ flex:1, border: cur ? '2px solid #2a40a0' : '1px solid #d8e0f0', background: done ? '#e3f4ec' : '#fff', color: done ? '#1a7a50' : '#3a4f7a', borderRadius:6, fontSize:'0.72rem', fontWeight: cur ? 800 : 600, minHeight:40, padding:0, cursor:'pointer', fontFamily:"'Heebo',sans-serif" }}>
         {side === 'a' ? 'ע״א' : 'ע״ב'}
       </button>
     );
@@ -844,7 +869,7 @@ function Reader({ tractate, bookmark, start, onPos, onStop, learned, onToggleAmu
       {/* כותרת */}
       <div className="on-dark" style={{ background:'linear-gradient(135deg,#1a2d6e 0%,#2a40a0 100%)', color:'#e8f0ff', padding:'0.55rem 0.8rem', display:'flex', alignItems:'center', gap:'0.5rem', boxShadow:'0 2px 12px rgba(20,40,100,0.3)', position:'relative', zIndex:2 }}>
         <button ref={closeBtnRef} onClick={close} aria-label="סגור את מסך העיון" style={{ ...btn, fontSize:'1.05rem', padding:'0.15rem 0.55rem' }}>→</button>
-        <button onClick={toggleNav} aria-expanded={nav} aria-label={'ניווט — ' + tractate + (activeAmud ? ', ' + label(activeAmud) : '')} style={{ flex:1, minWidth:0, background:'none', border:'none', color:'inherit', textAlign:'right', cursor:'pointer', padding:0, fontFamily:'inherit' }}>
+        <button onClick={toggleNav} aria-expanded={nav} aria-label={'ניווט — ' + tractate + (activeAmud ? ', ' + label(activeAmud) : '')} style={{ minHeight:40, flex:1, minWidth:0, background:'none', border:'none', color:'inherit', textAlign:'right', cursor:'pointer', padding:0, fontFamily:'inherit' }}>
           <div style={{ fontFamily:"'Frank Ruhl Libre',serif", fontWeight:700, fontSize:'1.05rem', lineHeight:1.2, whiteSpace:'nowrap', overflow:'hidden', textOverflow:'ellipsis' }}>{tractate}{chap ? ' · ' + (chap.name || 'פרק ' + hebNum(chap.n)) : ''}</div>
           <div style={{ fontSize:'0.74rem', color:'#e8c040', fontWeight:600 }}>{activeAmud ? label(activeAmud) : ''} <span style={{ color:'#b8ceff' }}>{nav ? '▲' : '▼'}</span></div>
         </button>
@@ -868,7 +893,7 @@ function Reader({ tractate, bookmark, start, onPos, onStop, learned, onToggleAmu
         <div style={{ display:'flex', alignItems:'center', gap:'0.5rem', marginBottom:'0.8rem' }}>
           <div style={{ fontFamily:"'Frank Ruhl Libre',serif", fontWeight:900, fontSize:'1.2rem', color:'#8a6000' }}>📜 המשנה</div>
           {mishna && mishna.status === 'ok' && <div style={{ fontSize:'0.78rem', color:'#5f6e8e' }}>{amudLabel(mishna.segs[0].key.split(':')[0])}</div>}
-          <button onClick={closeNav} aria-label="סגור את המשנה" style={{ marginRight:'auto', background:'#fff', border:'1px solid #e8dcb0', borderRadius:8, padding:'0.25rem 0.7rem', cursor:'pointer', fontFamily:"'Heebo',sans-serif", fontSize:'0.8rem', color:'#3a4f7a' }}>✕ חזרה לגמרא</button>
+          <button onClick={closeNav} aria-label="סגור את המשנה" style={{ marginRight:'auto', background:'#fff', border:'1px solid #e8dcb0', borderRadius:8, padding:'0.25rem 0.7rem', minHeight:40, cursor:'pointer', fontFamily:"'Heebo',sans-serif", fontSize:'0.8rem', color:'#3a4f7a' }}>✕ חזרה לגמרא</button>
         </div>
         {(!mishna || mishna.status === 'loading') && <div style={{ textAlign:'center', color:'#5f6e8e', padding:'2rem 0' }}>מחפש את המשנה...</div>}
         {mishna && mishna.status === 'none' && <div style={{ textAlign:'center', color:'#5f6e8e', padding:'2rem 0' }}>לא נמצאה משנה לפני המקום הזה.</div>}
@@ -882,7 +907,7 @@ function Reader({ tractate, bookmark, start, onPos, onStop, learned, onToggleAmu
             {mishna.segs.filter(s => s.st).map(s => <div key={s.key} style={{ fontFamily:"'Frank Ruhl Libre',serif", fontSize: (font * 0.88) + 'rem', lineHeight:1.85, color:'#4a5060', textAlign:'justify', marginBottom:'0.5rem' }} dangerouslySetInnerHTML={{ __html: s.st }} />)}
           </>}
           <div style={{ textAlign:'center', marginTop:'1rem' }}>
-            <button onClick={() => jumpTo(mishna.segs[0].key.split(':')[0], +mishna.segs[0].key.split(':')[1])} style={{ background:'#eef2f9', border:'none', borderRadius:99, color:'#3d5499', fontSize:'0.8rem', fontWeight:600, padding:'0.35rem 1rem', cursor:'pointer', fontFamily:"'Heebo',sans-serif" }}>עבור למשנה בתוך הגמרא</button>
+            <button onClick={() => jumpTo(mishna.segs[0].key.split(':')[0], +mishna.segs[0].key.split(':')[1])} style={{ background:'#eef2f9', border:'none', borderRadius:99, color:'#3d5499', fontSize:'0.8rem', fontWeight:600, padding:'0.35rem 1rem', minHeight:40, cursor:'pointer', fontFamily:"'Heebo',sans-serif" }}>עבור למשנה בתוך הגמרא</button>
           </div>
         </>}
       </div>}
@@ -890,10 +915,10 @@ function Reader({ tractate, bookmark, start, onPos, onStop, learned, onToggleAmu
       {/* ניווט */}
       {nav && <div ref={navRef} style={{ position:'absolute', inset:0, zIndex:3, background:'#f2f5fc', overflowY:'auto', padding:'0.8rem 1rem 2rem' }}>
         <div style={{ display:'flex', gap:'0.5rem', flexWrap:'wrap', alignItems:'center', marginBottom:'0.9rem' }}>
-          {stopKey && <button onClick={() => jumpTo(stopKey.split(':')[0], +stopKey.split(':')[1])} style={{ background:'#fff4d6', border:'1px solid #e8c040', borderRadius:99, color:'#8a6000', fontWeight:700, fontSize:'0.82rem', padding:'0.35rem 0.9rem', cursor:'pointer', fontFamily:"'Heebo',sans-serif" }}>📍 לסימנייה · {label(stopKey.split(':')[0]).replace('דף ', '')}</button>}
+          {stopKey && <button onClick={() => jumpTo(stopKey.split(':')[0], +stopKey.split(':')[1])} style={{ background:'#fff4d6', border:'1px solid #e8c040', borderRadius:99, color:'#8a6000', fontWeight:700, fontSize:'0.82rem', padding:'0.35rem 0.9rem', minHeight:40, cursor:'pointer', fontFamily:"'Heebo',sans-serif" }}>📍 לסימנייה · {label(stopKey.split(':')[0]).replace('דף ', '')}</button>}
           <span style={{ marginRight:'auto', display:'inline-flex', alignItems:'center', gap:'0.35rem', fontSize:'0.8rem', color:'#3a4f7a' }}>גופן
-            <button onClick={() => setFont(f => Math.max(1, +(f - 0.1).toFixed(2)))} aria-label="הקטן גופן" style={{ border:'1px solid #d8e0f0', background:'#fff', borderRadius:6, padding:'0.2rem 0.55rem', cursor:'pointer' }}>א-</button>
-            <button onClick={() => setFont(f => Math.min(2, +(f + 0.1).toFixed(2)))} aria-label="הגדל גופן" style={{ border:'1px solid #d8e0f0', background:'#fff', borderRadius:6, padding:'0.2rem 0.55rem', cursor:'pointer' }}>א+</button>
+            <button onClick={() => setFont(f => Math.max(1, +(f - 0.1).toFixed(2)))} aria-label="הקטן גופן" style={{ border:'1px solid #d8e0f0', background:'#fff', borderRadius:6, padding:'0.2rem 0.55rem', minHeight:40, cursor:'pointer' }}>א-</button>
+            <button onClick={() => setFont(f => Math.min(2, +(f + 0.1).toFixed(2)))} aria-label="הגדל גופן" style={{ border:'1px solid #d8e0f0', background:'#fff', borderRadius:6, padding:'0.2rem 0.55rem', minHeight:40, cursor:'pointer' }}>א+</button>
           </span>
         </div>
         {!chapters && <div style={{ textAlign:'center', color:'#5f6e8e', padding:'2rem 0' }}>טוען...</div>}
@@ -921,7 +946,7 @@ function Reader({ tractate, bookmark, start, onPos, onStop, learned, onToggleAmu
       <div ref={topRef} onScroll={onTopScroll} tabIndex={0} aria-label={stOnly ? 'ביאור שטיינזלץ' : 'טקסט הגמרא'} style={{ flex: stOpen && !stOnly ? '1 1 52%' : '1 1 100%', background: stOnly ? '#fafaf8' : undefined, overflowY:'auto', padding:'0.8rem 1rem 40vh', WebkitOverflowScrolling:'touch' }}>
         {!shown.length && !err && <div style={{ textAlign:'center', color:'#5f6e8e', padding:'3rem 0' }}>טוען מספריא...</div>}
         {!atStart && <div style={{ textAlign:'center', marginBottom:'0.6rem' }}>
-          <button onClick={loadPrev} disabled={busy} style={{ background:'#eef2f9', border:'none', borderRadius:99, color:'#3d5499', fontSize:'0.78rem', fontWeight:600, padding:'0.3rem 0.9rem', cursor:'pointer', fontFamily:"'Heebo',sans-serif" }}>▲ {cfg.perek ? 'פרק קודם' : 'עמוד קודם'}</button>
+          <button onClick={loadPrev} disabled={busy} style={{ background:'#eef2f9', border:'none', borderRadius:99, color:'#3d5499', fontSize:'0.78rem', fontWeight:600, padding:'0.3rem 0.9rem', minHeight:40, cursor:'pointer', fontFamily:"'Heebo',sans-serif" }}>▲ {cfg.perek ? 'פרק קודם' : 'עמוד קודם'}</button>
         </div>}
         {shown.map(a => !texts[a] || !texts[a].gem.length ? null : (
           <div key={a}>
@@ -950,7 +975,7 @@ function Reader({ tractate, bookmark, start, onPos, onStop, learned, onToggleAmu
               })}
             </div>
             {!cfg.perek && <div style={{ textAlign:'center', margin:'0.9rem 0 1.2rem' }}>
-              <button onClick={() => toggleDone(a)} style={{ background: amudDone(a) ? '#1a7a50' : '#fff', color: amudDone(a) ? '#fff' : '#1a7a50', border:'1.5px solid #1a7a50', borderRadius:99, fontSize:'0.8rem', fontWeight:700, padding:'0.3rem 1rem', cursor:'pointer', fontFamily:"'Heebo',sans-serif" }}>
+              <button onClick={() => toggleDone(a)} style={{ background: amudDone(a) ? '#1a7a50' : '#fff', color: amudDone(a) ? '#fff' : '#1a7a50', border:'1.5px solid #1a7a50', borderRadius:99, fontSize:'0.8rem', fontWeight:700, padding:'0.3rem 1rem', minHeight:40, cursor:'pointer', fontFamily:"'Heebo',sans-serif" }}>
                 {amudDone(a) ? '✓ ' + amudLabel(a) + ' סומן כנלמד' : 'סיימתי את ' + amudLabel(a) + ' — סמן כנלמד'}
               </button>
             </div>}
@@ -972,7 +997,7 @@ function Reader({ tractate, bookmark, start, onPos, onStop, learned, onToggleAmu
               <span>ביאור שטיינזלץ</span><span style={{ fontSize:'0.8rem', color:'#6b6b6b' }}>{stOpen ? '▼' : '▲'}</span>
             </button>}
         <button onClick={() => setView(stOnly ? 'both' : 'st')} aria-pressed={stOnly}
-          style={{ background: stOnly ? '#2a40a0' : '#fff', color: stOnly ? '#fff' : '#2a40a0', border:'1px solid #c0ccf0', borderRadius:99, margin:'0.35rem 0.6rem', padding:'0.2rem 0.75rem', fontSize:'0.76rem', fontWeight:700, cursor:'pointer', fontFamily:"'Heebo',sans-serif", whiteSpace:'nowrap' }}>
+          style={{ background: stOnly ? '#2a40a0' : '#fff', color: stOnly ? '#fff' : '#2a40a0', border:'1px solid #c0ccf0', borderRadius:99, margin:'0.35rem 0.6rem', padding:'0.2rem 0.75rem', minHeight:40, fontSize:'0.76rem', fontWeight:700, cursor:'pointer', fontFamily:"'Heebo',sans-serif", whiteSpace:'nowrap' }}>
           {stOnly ? 'גמרא + ביאור' : 'ביאור בלבד'}
         </button>
       </div>
@@ -1348,6 +1373,14 @@ function App() {
     }
   }
 
+  // ״ממשיכים מכאן״: מסמן את העמוד הבא בלחיצה אחת, עם אפשרות ביטול
+  function markNext(tractate, daf, amud) {
+    const k = amudKey(tractate, daf, amud);
+    if (readOnly() || learnedRef.current[k]) return;
+    toggleAmud(tractate, daf, amud);
+    toast(tractate + ' ' + amudName(daf, amud) + ' סומן כנלמד', 'info', () => { if (learnedRef.current[k]) toggleAmud(tractate, daf, amud); });
+  }
+
   function markAll(tractate) {
     if (readOnly()) return;
     const nl = { ...learnedRef.current }, added = [];
@@ -1393,6 +1426,14 @@ function App() {
     return m;
   }, [learned]);
   const countT = (name) => counts[name] || 0;
+  // שתי המסכתות האחרונות שסומן בהן עמוד ועדיין לא הושלמו. הסדר נשמר בין סימונים, כדי שהכפתורים לא יתחלפו מתחת לאצבע
+  const contOrder = useRef([]);
+  const nextUp = useMemo(() => {
+    const list = nextAmudim(learned, 2), prev = contOrder.current;
+    if (list.length === prev.length && list.every(x => prev.includes(x.tractate))) list.sort((a, b) => prev.indexOf(a.tractate) - prev.indexOf(b.tractate));
+    contOrder.current = list.map(x => x.tractate);
+    return list;
+  }, [learned]);
   const hardTractates = useMemo(() => new Set(Object.keys(hard).map(k => k.split('||')[0])), [hard]);
 
   function setJournalSaved(nj, removedId) {
@@ -1481,7 +1522,8 @@ function App() {
   const overlays = (<>
     {toastMsg && <div role="status" aria-live="polite" className="toast" style={{ background: toastMsg.kind === 'info' ? '#1a2d6e' : '#8b2020', color:'#fff' }}>
       <span>{toastMsg.text}</span>
-      <button onClick={() => setToastMsg(null)} aria-label="סגור הודעה" style={{ background:'none', border:'none', color:'#fff', fontSize:'1rem', cursor:'pointer', padding:'0 0.2rem' }}>✕</button>
+      {toastMsg.undo && <button className="tap" onClick={() => { toastMsg.undo(); setToastMsg(null); }} style={{ background:'#fff', color:'#1a2d6e', border:'none', borderRadius:6, padding:'0 0.9rem', fontWeight:700, cursor:'pointer', fontFamily:"'Heebo',sans-serif" }}>ביטול</button>}
+      <button className="tap" onClick={() => setToastMsg(null)} aria-label="סגור הודעה" style={{ background:'none', border:'none', color:'#fff', fontSize:'1rem', cursor:'pointer', minWidth:36 }}>✕</button>
     </div>}
     {updateReady && !toastMsg && <div role="status" className="toast" style={{ background:'#1a7a50', color:'#fff' }}>
       <span>גרסה חדשה של האתר מוכנה</span>
@@ -1489,6 +1531,17 @@ function App() {
       <button onClick={() => setUpdateReady(false)} aria-label="לא עכשיו" style={{ background:'none', border:'none', color:'#fff', cursor:'pointer' }}>✕</button>
     </div>}
   </>);
+
+  // גובה חלק הכותרת שמעל הלשוניות — בנייד הוא נגלל ורק הלשוניות נשארות
+  const hdrRef = useRef(null), tabsRef = useRef(null);
+  useEffect(() => {
+    const el = hdrRef.current;
+    if (!el) return;
+    const measure = () => el.style.setProperty('--fold', tabsRef.current.offsetTop + 'px');
+    measure();
+    const ro = new ResizeObserver(measure); ro.observe(el);
+    return () => ro.disconnect();
+  }, [loading, user]);
 
   if (loading) return (
     <div style={{ display:'flex', alignItems:'center', justifyContent:'center', height:'100vh', flexDirection:'column', gap:'1rem', background:'#f2f5fc' }}>
@@ -1523,7 +1576,8 @@ function App() {
     <div dir="rtl" inert={readerOpen ? '' : undefined} style={{ fontFamily:"'Heebo',sans-serif", background:'#f2f5fc', minHeight:'100vh', color:'#1a2340' }}>
 
       {/* HEADER */}
-      <div className="on-dark safe-top" style={{ background:'linear-gradient(135deg,#1a2d6e 0%,#2a40a0 100%)', boxShadow:'0 3px 20px rgba(20,40,100,0.3)', position:'sticky', top:0, zIndex:100 }}>
+      <div className="hdr-notch" />
+      <div ref={hdrRef} className="hdr on-dark safe-top" style={{ background:'linear-gradient(135deg,#1a2d6e 0%,#2a40a0 100%)', boxShadow:'0 3px 20px rgba(20,40,100,0.3)' }}>
         <div style={{ padding:'0.9rem 1.2rem 0.5rem', maxWidth:1080, margin:'0 auto', display:'flex', alignItems:'flex-start', justifyContent:'space-between', flexWrap:'wrap', gap:'0.6rem' }}>
           <div>
             <div style={{ fontFamily:"'Frank Ruhl Libre',serif", fontSize:'1.3rem', fontWeight:900, color:'#e8f0ff', lineHeight:1.15 }}>מעקב הש״ס · {user?.displayName || ''}</div>
@@ -1531,21 +1585,21 @@ function App() {
           </div>          <div style={{ display:'flex', gap:'1.2rem', alignItems:'center', flexWrap:'wrap' }}>
             <div style={{ textAlign:'center' }}>
               <div style={{ fontFamily:"'Frank Ruhl Libre',serif", fontSize:'1.4rem', fontWeight:700, color:'#e8d870', lineHeight:1 }}>{totalLearned.toLocaleString()}</div>
-              <div style={{ fontSize:'0.6rem', color:'#b3c2ea' }}>עמודים</div>
+              <div style={{ fontSize:'0.72rem', color:'#b3c2ea' }}>עמודים</div>
             </div>
             <div style={{ textAlign:'center' }}>
               <div style={{ fontFamily:"'Frank Ruhl Libre',serif", fontSize:'1.4rem', fontWeight:700, color:'#e8d870', lineHeight:1 }}>{doneMasachtot}</div>
-              <div style={{ fontSize:'0.6rem', color:'#b3c2ea' }}>מסכתות</div>
+              <div style={{ fontSize:'0.72rem', color:'#b3c2ea' }}>מסכתות</div>
             </div>
             {calcStreak(streakData) > 0 && <div style={{ textAlign:'center' }}>
               <div style={{ fontSize:'1.25rem', fontWeight:700, color:'#fb923c', lineHeight:1 }}>🔥{calcStreak(streakData)}</div>
-              <div style={{ fontSize:'0.6rem', color:'#b3c2ea' }}>ימים ברצף</div>
+              <div style={{ fontSize:'0.72rem', color:'#b3c2ea' }}>ימים ברצף</div>
             </div>}
             <div style={{ width:140 }}>
               <div style={{ background:'rgba(255,255,255,0.12)', borderRadius:99, height:7, overflow:'hidden', marginBottom:'0.25rem' }}>
                 <div style={{ height:'100%', width:pct+'%', background:'linear-gradient(90deg,#c8a010,#e8d870)', borderRadius:99, transition:'width 0.5s' }} />
               </div>
-              <div style={{ fontSize:'0.66rem', color:'#b3c2ea', display:'flex', justifyContent:'space-between' }}>
+              <div style={{ fontSize:'0.72rem', color:'#b3c2ea', display:'flex', justifyContent:'space-between' }}>
                 <span style={{ color:'#e8d870', fontWeight:700, fontSize:'0.78rem' }}>{pct}%</span>
                 <span>מכל הש״ס</span>
               </div>
@@ -1561,15 +1615,15 @@ function App() {
             <div style={{ fontFamily:"'Frank Ruhl Libre',serif", color:'#c8d8ff', fontSize:'1rem', lineHeight:1.8, flex:1, overflow:'hidden' }}>
               {quoteOpen
                 ? <span>״{QUOTE}״<br/><span style={{ fontSize:'0.78rem', color:'#e8c040', fontFamily:"'Heebo',sans-serif" }}>— שיחות הר"ן, רבי נחמן מברסלב</span></span>
-                : <span style={{ display:'block', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>״{QUOTE}״</span>
+                : <><span className="q-line" style={{ display:'block' }}>״{QUOTE.slice(0, QUOTE.indexOf('.') + 1)}״</span><span className="q-short">רבי נחמן על לימוד במהירות וחזרה</span></>
               }
             </div>
-            <span style={{ fontSize:'0.65rem', color:'#e8c040', fontFamily:"'Heebo',sans-serif", fontWeight:600, whiteSpace:'nowrap', paddingTop:'0.15rem' }}>{quoteOpen ? '▲' : '▼ הרחב'}</span>
+            <span style={{ fontSize:'0.72rem', color:'#e8c040', fontFamily:"'Heebo',sans-serif", fontWeight:600, whiteSpace:'nowrap', paddingTop:'0.15rem' }}>{quoteOpen ? '▲ סגור' : '▼ לציטוט המלא'}</span>
           </div>
         </div>
 
         {/* Tabs */}
-        <div style={{ display:'flex', maxWidth:1080, margin:'0 auto', padding:'0 1.2rem', borderBottom:'1px solid rgba(255,255,255,0.08)', alignItems:'center', justifyContent:'space-between' }}>
+        <div ref={tabsRef} style={{ display:'flex', maxWidth:1080, margin:'0 auto', padding:'0.15rem 0.8rem 0', borderBottom:'1px solid rgba(255,255,255,0.08)', alignItems:'center', justifyContent:'space-between' }}>
           <div role="tablist" aria-label="מסכים" style={{ display:'flex' }}>
           {[['shas','מעקב למידה','book'],['journal','יומן','pen'],['target','יעד','target']].map(([key, label, ic]) => (
             <button key={key} className="tab-btn" role="tab" aria-selected={tab === key} aria-label={label} onClick={() => setTab(key)}
@@ -1579,11 +1633,11 @@ function App() {
           ))}
           </div>
           <div className="top-actions" style={{ display:'flex', alignItems:'center', gap:'0.5rem' }}>
-            {!isOnline && <span style={{ fontSize:'0.65rem', background:'#8b2020', color:'#fff', borderRadius:4, padding:'0.15rem 0.4rem', fontWeight:600 }}>אופליין</span>}
+            {!isOnline && <span style={{ fontSize:'0.72rem', background:'#8b2020', color:'#fff', borderRadius:4, padding:'0.15rem 0.4rem', fontWeight:600 }}>אופליין</span>}
             {user.photoURL && <img src={user.photoURL} alt="" referrerPolicy="no-referrer" style={{ width:22, height:22, borderRadius:'50%', border:'1.5px solid #4a67c8' }} />}
-            <span style={{ fontSize:'0.7rem', color:'#b3c2ea' }}>{user.displayName?.split(' ')[0]}</span>
-            <button onClick={syncToCloud} title="גיבוי ענן" aria-label="גיבוי לענן" aria-live="polite" style={{ background: backupMsg?.ok ? '#1a7a50' : backupMsg?.ok === false ? '#8b2020' : 'rgba(255,255,255,0.12)', border:'1px solid rgba(255,255,255,0.2)', borderRadius:6, color: backupMsg ? '#fff' : '#b3c2ea', fontSize:'0.62rem', padding:'0.18rem 0.5rem', cursor:'pointer', fontFamily:"'Heebo',sans-serif", fontWeight:600, transition:'all 0.2s' }}>{backupMsg ? backupMsg.text : '☁ גיבוי'}</button>
-            <button onClick={signOutUser} style={{ background:'none', border:'1px solid rgba(255,255,255,0.15)', borderRadius:6, color:'#b3c2ea', fontSize:'0.65rem', padding:'0.2rem 0.5rem', cursor:'pointer', fontFamily:"'Heebo',sans-serif" }}>יציאה</button>
+            <span className="uname" style={{ fontSize:'0.75rem', color:'#b3c2ea' }}>{user.displayName?.split(' ')[0]}</span>
+            <button className="tap" onClick={syncToCloud} title="גיבוי ענן" aria-label="גיבוי לענן" aria-live="polite" style={{ background: backupMsg?.ok ? '#1a7a50' : backupMsg?.ok === false ? '#8b2020' : 'rgba(255,255,255,0.12)', border:'1px solid rgba(255,255,255,0.2)', borderRadius:6, color: backupMsg ? '#fff' : '#b3c2ea', fontSize:'0.75rem', padding:'0 0.6rem', cursor:'pointer', fontFamily:"'Heebo',sans-serif", fontWeight:600, transition:'all 0.2s' }}>{backupMsg ? backupMsg.text : '☁ גיבוי'}</button>
+            <button className="tap" onClick={signOutUser} style={{ background:'none', border:'1px solid rgba(255,255,255,0.15)', borderRadius:6, color:'#b3c2ea', fontSize:'0.75rem', padding:'0 0.6rem', cursor:'pointer', fontFamily:"'Heebo',sans-serif" }}>יציאה</button>
           </div>
         </div>
       </div>
@@ -1601,30 +1655,45 @@ function App() {
       <div style={{ maxWidth:1080, margin:'0 auto', padding:'1.2rem 1rem' }}>
 
         {tab === 'shas' && <>
+          {nextUp.length > 0 && <section aria-labelledby="next-h" style={{ background:'#fff', border:'1.5px solid #d8e0f0', borderRadius:12, padding:'0.8rem 1.2rem 1rem', marginBottom:'0.8rem', boxShadow:'0 1px 6px rgba(30,45,90,0.06)' }}>
+            <h2 id="next-h" style={{ fontFamily:"'Frank Ruhl Libre',serif", fontSize:'1.05rem', fontWeight:700, color:'#2e4080', marginBottom:'0.6rem' }}>ממשיכים מכאן</h2>
+            <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(min(100%, 290px), 1fr))', gap:'0.6rem 1.2rem' }}>
+              {nextUp.map(({ tractate, daf, amud }, i) => (
+                <div key={tractate} style={{ display:'flex', gap:'0.5rem' }}>
+                  <button className="next-btn" onClick={() => markNext(tractate, daf, amud)}
+                    style={{ flex:1, minHeight:46, background: i ? '#e7edfb' : '#2a40a0', color: i ? '#2e4080' : '#fff', border:'none', borderRadius:8, padding:'0 0.8rem', fontFamily:"'Heebo',sans-serif", fontWeight:700, fontSize:'0.95rem', cursor:'pointer' }}>
+                    ✓ למדתי {tractate} {amudName(daf, amud)}
+                  </button>
+                  {READER_TRACTATES[tractate] && <button onClick={() => openReader(tractate, TRACTATE_LINKS[tractate].noDaf ? null : daf + (amud === 'א' ? 'a' : 'b') + ':1')} aria-label={'פתח את ' + tractate + (TRACTATE_LINKS[tractate].noDaf ? '' : ' ' + amudName(daf, amud)) + ' במסך העיון'}
+                    style={{ minHeight:46, background:'#fff', color:'#2a40a0', border:'1.5px solid #b3c2ea', borderRadius:8, padding:'0 0.9rem', fontFamily:"'Heebo',sans-serif", fontWeight:700, fontSize:'0.9rem', cursor:'pointer' }}>עיון</button>}
+                </div>
+              ))}
+            </div>
+          </section>}
           <div style={{ background:'#fff', border:'1.5px solid #d8e0f0', borderRadius:12, padding:'0.8rem 1.2rem', marginBottom:'1.2rem', display:'flex', justifyContent:'space-between', alignItems:'center', flexWrap:'wrap', gap:'0.5rem', boxShadow:'0 1px 6px rgba(30,45,90,0.06)' }}>
             {targetObj2 ? (<>
               <div style={{ fontSize:'0.86rem', color:'#3a4f7a' }}><span style={{ color:'#2a40a0', marginLeft:'0.3rem', verticalAlign:'middle', display:'inline-flex' }}><Ic d={ICONS.target} size={14} /></span>יעד: {targetObj2.age !== '?' && <>סיום עד גיל <span style={{ color:'#2a40a0', fontWeight:700 }}>{targetObj2.age}</span> · </>}<span style={{ color:'#4a5f98' }}>{fmtHebDate(targetObj2)}</span> · <span style={{ color:'#2a40a0', fontWeight:700 }}>{remaining.toLocaleString()}</span> עמודים נותרו</div>
               {targetPast
-                ? <div style={{ fontSize:'0.82rem', color:'#8b2020', fontWeight:600 }}>תאריך היעד כבר עבר — <button onClick={() => setTab('target')} style={{ background:'none', border:'none', color:'#2a40a0', font:'inherit', fontWeight:700, cursor:'pointer', padding:0, textDecoration:'underline' }}>עדכן יעד</button></div>
+                ? <div style={{ fontSize:'0.82rem', color:'#8b2020', fontWeight:600 }}>תאריך היעד כבר עבר — <button className="tap" onClick={() => setTab('target')} style={{ background:'none', border:'none', color:'#2a40a0', font:'inherit', fontWeight:700, cursor:'pointer', padding:0, textDecoration:'underline' }}>עדכן יעד</button></div>
                 : <div style={{ fontSize:'0.82rem', color:'#3a4f7a' }}>קצב נדרש: <span style={{ color:'#1a7a50', fontWeight:700 }}>{dafsPerWeek} דפים / {amudimPerWeek} עמודים בשבוע</span></div>}
             </>) : (
-              <div style={{ fontSize:'0.86rem', color:'#5f6e8e', fontStyle:'italic' }}>אז מה היעד שלך? <button onClick={() => setTab('target')} style={{ background:'none', border:'none', color:'#2a40a0', cursor:'pointer', fontStyle:'normal', fontWeight:600, font:'inherit', padding:0 }}>הגדר עכשיו ←</button></div>
+              <div style={{ fontSize:'0.86rem', color:'#5f6e8e', fontStyle:'italic' }}>אז מה היעד שלך? <button className="tap" onClick={() => setTab('target')} style={{ background:'none', border:'none', color:'#2a40a0', cursor:'pointer', fontStyle:'normal', fontWeight:600, font:'inherit', padding:0 }}>הגדר עכשיו ←</button></div>
             )}
             {(() => {
               const dy = getTodayDafYomi(); if (!dy) return null;
               const tl = TRACTATE_LINKS[dy.tractate];
-              const chip = { fontSize:'0.76rem', color:'#9a4a08', fontWeight:600, background:'#fffbef', border:'1px solid #f59e0b', borderRadius:6, padding:'0.2rem 0.55rem', whiteSpace:'nowrap', textDecoration:'none', display:'inline-flex', alignItems:'center', gap:'0.3rem', cursor:'pointer', fontFamily:"'Heebo',sans-serif" };
+              const chip = { fontSize:'0.82rem', color:'#9a4a08', fontWeight:600, background:'#fffbef', border:'1px solid #f59e0b', borderRadius:6, padding:'0.2rem 0.55rem', whiteSpace:'nowrap', textDecoration:'none', gap:'0.3rem', cursor:'pointer', fontFamily:"'Heebo',sans-serif" };
               // דף יומי בבבלי — נפתח במסך העיון; קינים/מידות/שקלים — בספריא
-              if (tl && !tl.noDaf && READER_TRACTATES[dy.tractate]) return <button onClick={() => openReader(dy.tractate, dy.daf + 'a:1')} aria-label={'דף יומי: ' + dy.tractate + ' ' + hebNum(dy.daf) + ' — פתח במסך העיון'} style={chip}><Ic d={ICONS.cal} size={13} /> דף יומי: {dy.tractate} {HEB[dy.daf]} · 📖 עיון</button>;
+              if (tl && !tl.noDaf && READER_TRACTATES[dy.tractate]) return <button onClick={() => openReader(dy.tractate, dy.daf + 'a:1')} aria-label={'דף יומי: ' + dy.tractate + ' ' + hebNum(dy.daf) + ' — פתח במסך העיון'} className="tap" style={chip}><Ic d={ICONS.cal} size={13} /> דף יומי: {dy.tractate} {HEB[dy.daf]} · 📖 עיון</button>;
               const lnk = tl ? 'https://www.sefaria.org.il/Steinsaltz_on_' + tl.sefaria + '?lang=he' : (DY_EXTRA[dy.tractate] || null);
-              return lnk ? <a href={lnk} target="_blank" rel="noopener noreferrer" style={chip}><Ic d={ICONS.cal} size={13} /> דף יומי: {dy.tractate} {HEB[dy.daf]} ↗</a> : null;
+              return lnk ? <a href={lnk} target="_blank" rel="noopener noreferrer" className="tap" style={chip}><Ic d={ICONS.cal} size={13} /> דף יומי: {dy.tractate} {HEB[dy.daf]} ↗</a> : null;
             })()}
           </div>
 
           <div style={{ position:'relative', marginBottom:'1.2rem' }}>
             <span style={{ position:'absolute', right:'0.9rem', top:'50%', transform:'translateY(-50%)', color:'#9aa8c8', display:'flex' }}><Ic d={ICONS.search} size={16} /></span>
             <input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="חפש מסכת..." aria-label="חיפוש מסכת"
-              style={{ width:'100%', background:'#fff', border:'1px solid #e2e8f4', borderRadius:10, padding:'0.65rem 2.5rem 0.65rem 1rem', color:'#1a2340', fontFamily:"'Heebo',sans-serif", fontSize:'0.92rem', direction:'rtl', boxShadow:'0 1px 4px rgba(30,45,90,0.05)' }}
+              style={{ width:'100%', background:'#fff', border:'1px solid #e2e8f4', borderRadius:10, padding:'0.65rem 2.5rem 0.65rem 1rem', color:'#1a2340', fontFamily:"'Heebo',sans-serif", fontSize:'1rem', minHeight:46, direction:'rtl', boxShadow:'0 1px 4px rgba(30,45,90,0.05)' }}
             />
           </div>
 
@@ -1637,7 +1706,7 @@ function App() {
               <div key={sed.seder} style={{ marginBottom:'2rem' }}>
                 <div style={{ display:'flex', alignItems:'center', gap:'0.8rem', marginBottom:'0.9rem', paddingBottom:'0.45rem', borderBottom:'2px solid #d8e0f0' }}>
                   <span style={{ fontFamily:"'Frank Ruhl Libre',serif", fontSize:'0.95rem', fontWeight:700, color:'#2e4080' }}>{sed.seder}</span>
-                  <span style={{ fontSize:'0.68rem', color:'#5f6e8e', background:'#eef1ff', padding:'0.1rem 0.5rem', borderRadius:20 }}>{sL}/{sT}</span>
+                  <span style={{ fontSize:'0.72rem', color:'#5f6e8e', background:'#eef1ff', padding:'0.1rem 0.5rem', borderRadius:20 }}>{sL}/{sT}</span>
                 </div>
                 <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill, minmax(280px, 1fr))', gap:'0.8rem' }}>
                   {filtered.map(t => {
@@ -1652,22 +1721,26 @@ function App() {
                         {/* הכותרת כולה לחיצה בעכבר; למקלדת/קורא מסך — כפתור שם המסכת (בלי כפתורים מקוננים) */}
                         <div className="thdr"
                           onClick={() => { const closing = openCards[t.name]; setOpenCards(o => ({...o, [t.name]: !o[t.name]})); setSinaiOpenedCard(o => ({...o, [t.name]: false})); if (closing) setSinaiOpen(o => ({...o, [t.name]: false})); }}
-                          style={{ padding:'0.8rem 1rem 0.65rem', display:'flex', alignItems:'center', justifyContent:'space-between', cursor:'pointer', userSelect:'none' }}>
+                          style={{ padding:'0.7rem 0.9rem 0.75rem', display:'flex', flexWrap:'wrap', gap:'0.45rem', alignItems:'center', justifyContent:'space-between', cursor:'pointer', userSelect:'none' }}>
                           <button className="thdr-btn" aria-expanded={!!isOpen} aria-label={t.name + ' — ' + cnt + ' מתוך ' + totalAm + ' עמודים' + (hasHard ? ', יש דפים קשים' : '') + '. ' + (isOpen ? 'סגור' : 'פתח')}>
-                            <span style={{ fontFamily:"'Frank Ruhl Libre',serif", fontSize:'1.05rem', fontWeight:700, color: isComplete ? '#8a6000' : '#1a2340' }}>{t.name}</span>
+                            <span style={{ fontFamily:"'Frank Ruhl Libre',serif", fontSize:'1.15rem', fontWeight:700, color: isComplete ? '#8a6000' : '#1a2340' }}>{t.name}</span>
                             {hasHard && <span style={{ color:'#b8901a', display:'inline-flex' }} title="יש דפים קשים"><Ic d={ICONS.star} size={11} /></span>}
                           </button>
-                          <div style={{ display:'flex', alignItems:'center', gap:'0.35rem', flexWrap:'wrap', justifyContent:'flex-end' }}>
+                          <div aria-hidden="true" style={{ display:'flex', alignItems:'center', gap:'0.5rem', color:'#5f6e8e' }}>
+                            <span style={{ fontSize:'0.82rem' }}>{cnt}/{totalAm}</span>
+                            <span style={{ fontSize:'0.72rem', display:'inline-block', transition:'transform 0.2s', transform: isOpen ? 'rotate(180deg)' : 'none' }}>▼</span>
+                          </div>
+                          <div style={{ flexBasis:'100%', display:'flex', alignItems:'center', gap:'0.5rem 0.3rem', flexWrap:'wrap' }}>
                             {READER_TRACTATES[t.name] && (() => { const bm = readerMarks[t.name]; const at = bm && (bm.stop || bm.last); return (
-                              <button onClick={e => { e.stopPropagation(); openReader(t.name); }} title={'עיון במסכת ' + t.name + ' עם ביאור שטיינזלץ'}
-                                style={{ fontSize:'0.72rem', color:'#fff', background:'#2a40a0', border:'none', borderRadius:99, padding:'0.24rem 0.62rem', fontFamily:"'Heebo',sans-serif", fontWeight:700, cursor:'pointer', whiteSpace:'nowrap' }}>
+                              <button className="tap" onClick={e => { e.stopPropagation(); openReader(t.name); }} title={'עיון במסכת ' + t.name + ' עם ביאור שטיינזלץ'}
+                                style={{ fontSize:'0.76rem', color:'#fff', background:'#2a40a0', border:'none', borderRadius:99, padding:'0 0.5rem', fontFamily:"'Heebo',sans-serif", fontWeight:700, cursor:'pointer', whiteSpace:'nowrap' }}>
                                 📖 {at ? 'שטיינזלץ · ' + unitLabel(t.name, at.split(':')[0]).replace('דף ', '') : 'שטיינזלץ'}
                               </button>); })()}
                             {TRACTATE_LINKS[t.name] && (<>
-                              {TRACTATE_LINKS[t.name].chavruta && <a href={'https://daf-yomi.com/BookFiles.aspx?type=1&id=' + TRACTATE_LINKS[t.name].chavruta} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()} title="חברותא מבואר · באדיבות פורטל הדף היומי" style={{ fontSize:'0.72rem', textDecoration:'none', color:'#0f766e', background:'#e3f4f1', borderRadius:99, padding:'0.24rem 0.62rem', fontFamily:"'Heebo',sans-serif", fontWeight:600 }}>חברותא</a>}
-                              <a href={'https://hebrewbooks.org/shas.aspx?mesechta=' + TRACTATE_LINKS[t.name].hb + '&daf=' + firstDaf(t) + '&format=pdf'} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()} style={{ fontSize:'0.72rem', textDecoration:'none', color:'#3d5499', background:'#eef2f9', borderRadius:99, padding:'0.24rem 0.62rem', fontFamily:"'Heebo',sans-serif", fontWeight:600 }}>דף</a>
+                              {TRACTATE_LINKS[t.name].chavruta && <a className="tap" href={'https://daf-yomi.com/BookFiles.aspx?type=1&id=' + TRACTATE_LINKS[t.name].chavruta} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()} title="חברותא מבואר · באדיבות פורטל הדף היומי" style={{ fontSize:'0.76rem', textDecoration:'none', color:'#0f766e', background:'#e3f4f1', borderRadius:99, padding:'0 0.5rem', fontFamily:"'Heebo',sans-serif", fontWeight:600 }}>חברותא</a>}
+                              <a className="tap" href={'https://hebrewbooks.org/shas.aspx?mesechta=' + TRACTATE_LINKS[t.name].hb + '&daf=' + firstDaf(t) + '&format=pdf'} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()} style={{ fontSize:'0.76rem', textDecoration:'none', color:'#3d5499', background:'#eef2f9', borderRadius:99, padding:'0 0.5rem', fontFamily:"'Heebo',sans-serif", fontWeight:600 }}>דף</a>
                               {TRACTATE_LINKS[t.name]?.sinaiMapId && (
-                                <button onClick={e => {
+                                <button className="tap" onClick={e => {
                                   e.stopPropagation();
                                   const isCardOpen = openCards[t.name];
                                   const isSinaiOpen = sinaiOpen[t.name];
@@ -1686,13 +1759,11 @@ function App() {
                                   }
                                 }}
                                   title="שיעורים להאזנה — מכון סיני"
-                                  style={{ fontSize:'0.72rem', color: sinaiOpen[t.name] ? '#fff' : '#9a4a08', background: sinaiOpen[t.name] ? '#9a4a08' : '#fdf1d4', border:'none', borderRadius:99, padding:'0.24rem 0.62rem', fontFamily:"'Heebo',sans-serif", fontWeight:600, cursor:'pointer', display:'inline-flex', alignItems:'center', gap:'0.28rem' }}>
+                                  style={{ fontSize:'0.76rem', color: sinaiOpen[t.name] ? '#fff' : '#9a4a08', background: sinaiOpen[t.name] ? '#9a4a08' : '#fdf1d4', border:'none', borderRadius:99, padding:'0 0.5rem', fontFamily:"'Heebo',sans-serif", fontWeight:600, cursor:'pointer', gap:'0.28rem' }}>
                                   <Ic d={ICONS.headph} size={12} /> שיעור · סיני {sinaiOpen[t.name] ? '▲' : '▼'}
                                 </button>
                               )}
                             </>)}
-                            <span aria-hidden="true" style={{ fontSize:'0.72rem', color:'#5f6e8e' }}>{cnt}/{totalAm}</span>
-                            <span aria-hidden="true" style={{ fontSize:'0.58rem', color:'#5f6e8e', display:'inline-block', transition:'transform 0.2s', transform: isOpen ? 'rotate(180deg)' : 'none' }}>▼</span>
                           </div>
                         </div>
                         <div style={{ height:4, background:'#eef1f8' }}>
@@ -1711,7 +1782,7 @@ function App() {
                             <div role="group" aria-label={what} style={{ display:'flex', border:'1px solid #c0ccf0', borderRadius:5, overflow:'hidden' }}>
                               {['א','ב'].map(a => (
                                 <button key={a} aria-pressed={val === a} aria-label={'עמוד ' + a} onClick={e => { e.stopPropagation(); updateRange(t.name, { [field]: a }); }}
-                                  style={{ padding:'0.18rem 0.42rem', fontSize:'0.72rem', fontFamily:"'Frank Ruhl Libre',serif", border:'none', cursor:'pointer', background: val === a ? '#4a67c8' : '#eef1ff', color: val === a ? '#fff' : '#2e4080', fontWeight: val === a ? 700 : 400 }}>
+                                  style={{ minWidth:40, minHeight:40, fontSize:'0.95rem', fontFamily:"'Frank Ruhl Libre',serif", border:'none', cursor:'pointer', background: val === a ? '#4a67c8' : '#eef1ff', color: val === a ? '#fff' : '#2e4080', fontWeight: val === a ? 700 : 400 }}>
                                   {a}
                                 </button>
                               ))}
@@ -1721,9 +1792,9 @@ function App() {
                           <div style={{ padding:'0.8rem', background:'#f7f9ff', borderTop:'1px solid #eef1f8' }}>
                             {TRACTATE_LINKS[t.name] && (
                               <div style={{ display:'flex', alignItems:'center', gap:'0.4rem', flexWrap:'wrap', marginBottom:'0.7rem' }}>
-                                <span style={{ fontSize:'0.66rem', color:'#5f6e8e', fontWeight:600 }}>עוד מקורות:</span>
-                                <a href={'https://he.wikisource.org/wiki/' + TRACTATE_LINKS[t.name].ws} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()} style={{ fontSize:'0.7rem', textDecoration:'none', color:'#3d5499', background:'#eef2f9', borderRadius:99, padding:'0.2rem 0.6rem', fontWeight:600 }}>טקסט מלא</a>
-                                {SLIDES[t.name] && <a href={SLIDES[t.name]} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()} style={{ fontSize:'0.7rem', textDecoration:'none', color:'#3d5499', background:'#eef2f9', borderRadius:99, padding:'0.2rem 0.6rem', fontWeight:600 }}>מצגות</a>}
+                                <span style={{ fontSize:'0.76rem', color:'#5f6e8e', fontWeight:600 }}>עוד מקורות:</span>
+                                <a className="tap" href={'https://he.wikisource.org/wiki/' + TRACTATE_LINKS[t.name].ws} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()} style={{ fontSize:'0.72rem', textDecoration:'none', color:'#3d5499', background:'#eef2f9', borderRadius:99, padding:'0 0.75rem', fontWeight:600 }}>טקסט מלא</a>
+                                {SLIDES[t.name] && <a className="tap" href={SLIDES[t.name]} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()} style={{ fontSize:'0.72rem', textDecoration:'none', color:'#3d5499', background:'#eef2f9', borderRadius:99, padding:'0 0.75rem', fontWeight:600 }}>מצגות</a>}
                               </div>
                             )}
                             {sinaiOpen[t.name] && TRACTATE_LINKS[t.name]?.sinaiMapId && (
@@ -1733,7 +1804,7 @@ function App() {
                                   {dafList(t).map(daf => (
                                     <a key={daf} href={'https://map.sinai.org.il/daf/' + TRACTATE_LINKS[t.name].sinaiMapId + '/' + daf}
                                       target="_blank" rel="noopener noreferrer"
-                                      style={{ fontSize:'0.8rem', fontFamily:"'Frank Ruhl Libre',serif", color:'#92400e', background:'#fef3c7', border:'1px solid #fbbf24', borderRadius:5, padding:'0.12rem 0.38rem', textDecoration:'none', fontWeight:600, lineHeight:1.6 }}>
+                                      style={{ fontSize:'0.8rem', fontFamily:"'Frank Ruhl Libre',serif", color:'#92400e', background:'#fef3c7', border:'1px solid #fbbf24', borderRadius:5, minWidth:44, minHeight:40, display:'inline-flex', alignItems:'center', justifyContent:'center', textDecoration:'none', fontWeight:600 }}>
                                       {HEB[daf]}
                                     </a>
                                   ))}
@@ -1755,29 +1826,29 @@ function App() {
                                 onClick={e => { e.stopPropagation(); setHardMode(m => ({...m, [t.name]: !m[t.name]})); if (!hardMode[t.name]) setReviewsMode(m => ({...m, [t.name]: false})); }}>
                                 <Ic d={ICONS.star} size={12} /> קשה {hardMode[t.name] ? '▲' : '▼'}
                               </button>}
-                              <span style={{ fontSize:'0.68rem', color:'#5f6e8e', marginRight:'auto' }}>{tPct}%  ·  {t.dafim} דפים</span>
+                              <span style={{ fontSize:'0.72rem', color:'#5f6e8e', marginRight:'auto' }}>{tPct}%  ·  {t.dafim} דפים</span>
                             </div>
                             {showRange && (
                               <div style={{ background:'#fff', border:'1.5px solid #c0ccf0', borderRadius:9, padding:'0.65rem 0.9rem', marginBottom:'0.7rem', display:'flex', flexWrap:'wrap', gap:'0.5rem', alignItems:'center' }}>
                                 <span style={{ fontSize:'0.75rem', color:'#3a4f7a', fontWeight:600 }}>מדף</span>
                                 <select aria-label="מדף" value={rFromDaf} onClick={e => e.stopPropagation()} onChange={e => { e.stopPropagation(); updateRange(t.name, { fromDaf: Number(e.target.value) }); }}
-                                  style={{ border:'1px solid #c0ccf0', borderRadius:5, padding:'0.2rem 0.3rem', fontFamily:"'Frank Ruhl Libre',serif", fontSize:'0.82rem', color:'#1a2340', background:'#f7f9ff' }}>
+                                  style={{ border:'1px solid #c0ccf0', borderRadius:5, padding:'0 0.4rem', minHeight:42, fontFamily:"'Frank Ruhl Libre',serif", fontSize:'1rem', color:'#1a2340', background:'#f7f9ff' }}>
                                   {dafOptions.map(d => <option key={d} value={d}>{HEB[d]}</option>)}
                                 </select>
                                 {amudToggle('fromAmud', rFromAmud, 'עמוד התחלה')}
                                 <span style={{ fontSize:'0.75rem', color:'#3a4f7a', fontWeight:600 }}>עד דף</span>
                                 <select aria-label="עד דף" value={rToDaf} onClick={e => e.stopPropagation()} onChange={e => { e.stopPropagation(); updateRange(t.name, { toDaf: Number(e.target.value) }); }}
-                                  style={{ border:'1px solid #c0ccf0', borderRadius:5, padding:'0.2rem 0.3rem', fontFamily:"'Frank Ruhl Libre',serif", fontSize:'0.82rem', color:'#1a2340', background:'#f7f9ff' }}>
+                                  style={{ border:'1px solid #c0ccf0', borderRadius:5, padding:'0 0.4rem', minHeight:42, fontFamily:"'Frank Ruhl Libre',serif", fontSize:'1rem', color:'#1a2340', background:'#f7f9ff' }}>
                                   {dafOptions.map(d => <option key={d} value={d}>{HEB[d]}</option>)}
                                 </select>
                                 {amudToggle('toAmud', rToAmud, 'עמוד סיום')}
                                 <button onClick={e => { e.stopPropagation(); if (markRange(t.name, rFromDaf, rFromAmud, rToDaf, rToAmud)) updateRange(t.name, { showRange: false }); }}
-                                  style={{ background:'#2a40a0', color:'#fff', border:'none', borderRadius:6, padding:'0.28rem 0.85rem', fontFamily:"'Heebo',sans-serif", fontWeight:700, fontSize:'0.75rem', cursor:'pointer' }}>
+                                  style={{ background:'#2a40a0', color:'#fff', border:'none', borderRadius:6, padding:'0 1.1rem', minHeight:42, fontFamily:"'Heebo',sans-serif", fontWeight:700, fontSize:'0.88rem', cursor:'pointer' }}>
                                   ✓ סמן
                                 </button>
                               </div>
                             )}
-                            {isDY_tractate && <div style={{ fontSize:'0.7rem', color:'#9a4a08', fontWeight:600, marginBottom:'0.4rem', display:'flex', alignItems:'center', gap:'0.3rem' }}><Ic d={ICONS.cal} size={12} /> הדף היומי: {HEB[getTodayDafYomi().daf]} — מסומן בצהוב</div>}
+                            {isDY_tractate && <div style={{ fontSize:'0.72rem', color:'#9a4a08', fontWeight:600, marginBottom:'0.4rem', display:'flex', alignItems:'center', gap:'0.3rem' }}><Ic d={ICONS.cal} size={12} /> הדף היומי: {HEB[getTodayDafYomi().daf]} — מסומן בצהוב</div>}
                             <div style={{ display:'flex', flexWrap:'wrap', gap:4 }}>
                               {dafList(t).map(daf =>
                                 ['א','ב'].filter(amud => hasAmud(t, daf, amud)).map(amud => {
@@ -1793,7 +1864,7 @@ function App() {
                                       className={'amud-cell' + (isL ? ' learned' : '') + (flash === k ? ' flash' : '') + (reviewsMode[t.name] && isL && !hardMode[t.name] ? ' review-mode' : '') + (hardMode[t.name] && isL ? ' hard-mode' : '') + (isDY ? ' daf-yomi' : '')}
                                       onClick={act}
                                       onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } }}>
-                                      {isL && reviews[k] > 0 && <span aria-hidden="true" style={{ position:'absolute', top:2, left:2, background:'#e8c040', color:'#1a2340', fontSize:'0.48rem', fontWeight:900, width:13, height:13, borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', pointerEvents:'none', lineHeight:1, fontFamily:'sans-serif' }}>{reviews[k]}</span>}
+                                      {isL && reviews[k] > 0 && <span aria-hidden="true" style={{ position:'absolute', top:2, left:2, background:'#e8c040', color:'#1a2340', fontSize:'0.66rem', fontWeight:900, width:15, height:15, borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', pointerEvents:'none', lineHeight:1, fontFamily:'sans-serif' }}>{reviews[k]}</span>}
                                       {isL && hard[k] && <div style={{ position:'absolute', bottom:0, left:0, right:0, height:3, background:'#ef4444', borderRadius:'0 0 5px 5px', pointerEvents:'none' }} />}
                                       <span className="daf-num">{HEB[daf]}</span>
                                       <span className="amud-letter">{amud}</span>
@@ -1836,7 +1907,7 @@ function App() {
             : nowAge != null && ageNum <= nowAge ? 'הגיל הזה כבר עבר — בחר גיל גדול יותר'
             : null;
           const canSave = birthOk && ageInput && !ageError;
-          const sel = { border:'1.5px solid #d8e0f0', borderRadius:8, padding:'0.6rem 0.4rem', fontFamily:"'Heebo',sans-serif", fontSize:'0.95rem', color:'#1a2340', background:'#fff' };
+          const sel = { border:'1.5px solid #d8e0f0', borderRadius:8, padding:'0.6rem 0.4rem', fontFamily:"'Heebo',sans-serif", fontSize:'1rem', color:'#1a2340', background:'#fff' };
           return (
           <div style={{ maxWidth:500, margin:'0 auto' }}>
             <div style={{ background:'#fff', border:'1.5px solid #d8e0f0', borderRadius:16, padding:'2rem', boxShadow:'0 2px 12px rgba(30,45,90,0.08)', textAlign:'center' }}>
@@ -1900,7 +1971,7 @@ function App() {
                 {targetObj ? 'עדכן יעד' : 'הגדר יעד'}
               </button>
               {targetObj && (
-                <button onClick={() => { if (confirm('להסיר את היעד?')) saveTarget(null); }} style={{ background:'none', border:'none', color:'#5f6e8e', fontSize:'0.78rem', cursor:'pointer', fontFamily:"'Heebo',sans-serif", textDecoration:'underline', padding:'0.3rem' }}>
+                <button className="tap" onClick={() => { if (confirm('להסיר את היעד?')) saveTarget(null); }} style={{ background:'none', border:'none', color:'#5f6e8e', fontSize:'0.78rem', cursor:'pointer', fontFamily:"'Heebo',sans-serif", textDecoration:'underline', padding:'0.3rem' }}>
                   הסר יעד
                 </button>
               )}
@@ -1918,11 +1989,11 @@ function App() {
             <div style={{ background:'#fff', border:'1.5px solid #d8e0f0', borderRadius:12, padding:'1rem', marginBottom:'1.2rem', boxShadow:'0 2px 8px rgba(30,45,90,0.06)' }}>
               <textarea value={newEntry} onChange={e => setNewEntry(e.target.value)} aria-label="רשומה חדשה ביומן"
                 placeholder={"הגעתי עד...\nחידוש שראיתי...\nרעיון שרציתי לזכור..."}
-                style={{ width:'100%', minHeight:85, background:'#f2f5fc', border:'1.5px solid #d8e0f0', borderRadius:8, color:'#1a2340', fontFamily:"'Heebo',sans-serif", fontSize:'0.9rem', padding:'0.75rem', resize:'vertical', direction:'rtl', lineHeight:1.65 }}
+                style={{ width:'100%', minHeight:112, background:'#f2f5fc', border:'1.5px solid #d8e0f0', borderRadius:8, color:'#1a2340', fontFamily:"'Heebo',sans-serif", fontSize:'1rem', padding:'0.75rem', resize:'vertical', direction:'rtl', lineHeight:1.65 }}
               />
               <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginTop:'0.6rem' }}>
-                <span style={{ fontSize:'0.7rem', color:'#5f6e8e' }}>היום: {today()}</span>
-                <button onClick={addEntry} style={{ background:'#2a40a0', color:'#fff', border:'none', borderRadius:8, padding:'0.48rem 1.1rem', fontFamily:"'Heebo',sans-serif", fontWeight:700, fontSize:'0.85rem', cursor:'pointer' }}>+ הוסף</button>
+                <span style={{ fontSize:'0.72rem', color:'#5f6e8e' }}>היום: {today()}</span>
+                <button onClick={addEntry} style={{ background:'#2a40a0', color:'#fff', border:'none', borderRadius:8, padding:'0 1.2rem', minHeight:44, fontFamily:"'Heebo',sans-serif", fontWeight:700, fontSize:'0.85rem', cursor:'pointer' }}>+ הוסף</button>
               </div>
             </div>
             {journal.length === 0 && (
@@ -1933,10 +2004,10 @@ function App() {
             )}
             {journal.map((entry, idx) => (
               <div key={entry.id} className="journal-entry">
-                <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:'0.45rem' }}>
+                <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'0.2rem' }}>
                   <div style={{ display:'flex', alignItems:'center', gap:'0.55rem' }}>
                     <span style={{ background:'#eef1ff', color:'#2e4080', fontFamily:"'Frank Ruhl Libre',serif", fontWeight:700, fontSize:'0.78rem', padding:'0.08rem 0.4rem', borderRadius:6 }}>{idx+1}</span>
-                    <span style={{ fontSize:'0.7rem', color:'#5f6e8e' }}>{entry.date}</span>
+                    <span style={{ fontSize:'0.72rem', color:'#5f6e8e' }}>{entry.date}</span>
                   </div>
                   <div className="entry-actions">
                     <button className="entry-btn" aria-label="ערוך רשומה" title="ערוך" onClick={() => { setEditingId(entry.id); setEditText(entry.text); }}>✏️</button>
@@ -1946,10 +2017,10 @@ function App() {
                 {editingId === entry.id ? (
                   <div>
                     <textarea value={editText} onChange={e => setEditText(e.target.value)} aria-label="עריכת רשומה" autoFocus
-                      style={{ width:'100%', minHeight:75, background:'#f2f5fc', border:'1.5px solid #d8e0f0', borderRadius:8, color:'#1a2340', fontFamily:"'Heebo',sans-serif", fontSize:'0.88rem', padding:'0.65rem', resize:'vertical', direction:'rtl' }} />
+                      style={{ width:'100%', minHeight:75, background:'#f2f5fc', border:'1.5px solid #d8e0f0', borderRadius:8, color:'#1a2340', fontFamily:"'Heebo',sans-serif", fontSize:'1rem', padding:'0.65rem', resize:'vertical', direction:'rtl' }} />
                     <div style={{ display:'flex', gap:'0.5rem', marginTop:'0.5rem', justifyContent:'flex-end' }}>
-                      <button onClick={() => setEditingId(null)} style={{ background:'#eef1ff', border:'1px solid #d8e0f0', color:'#3a4f7a', padding:'0.32rem 0.75rem', borderRadius:7, cursor:'pointer', fontSize:'0.8rem', fontFamily:"'Heebo',sans-serif" }}>ביטול</button>
-                      <button onClick={() => saveEdit(entry.id)} style={{ background:'#2a40a0', color:'#fff', border:'none', padding:'0.32rem 0.85rem', borderRadius:7, cursor:'pointer', fontSize:'0.8rem', fontFamily:"'Heebo',sans-serif", fontWeight:700 }}>שמור</button>
+                      <button onClick={() => setEditingId(null)} style={{ background:'#eef1ff', border:'1px solid #d8e0f0', color:'#3a4f7a', padding:'0 0.9rem', minHeight:42, borderRadius:7, cursor:'pointer', fontSize:'0.8rem', fontFamily:"'Heebo',sans-serif" }}>ביטול</button>
+                      <button onClick={() => saveEdit(entry.id)} style={{ background:'#2a40a0', color:'#fff', border:'none', padding:'0 1rem', minHeight:42, borderRadius:7, cursor:'pointer', fontSize:'0.8rem', fontFamily:"'Heebo',sans-serif", fontWeight:700 }}>שמור</button>
                     </div>
                   </div>
                 ) : (
@@ -1963,12 +2034,12 @@ function App() {
       <footer style={{ textAlign:"right", padding:"0.5rem 1.5rem calc(0.8rem + env(safe-area-inset-bottom))", fontSize:"0.72rem", color:"#5f6e8e", display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:"0.3rem" }}>
         <span style={{ display:"inline-flex", alignItems:"center", gap:"0.6rem", flexWrap:"wrap" }}>
           נוצר ע"י עמיחי צדוק
-          <a href={'mailto:amichai85@gmail.com?subject=' + encodeURIComponent('משוב על מעקב הש״ס')} style={{ display:"inline-flex", alignItems:"center", gap:"0.3rem", color:"#3d5499", textDecoration:"none", background:"#eef2f9", borderRadius:99, padding:"0.18rem 0.6rem", fontWeight:600 }}>
+          <a href={'mailto:amichai85@gmail.com?subject=' + encodeURIComponent('משוב על מעקב הש״ס')} className="tap" style={{ gap:"0.3rem", color:"#3d5499", textDecoration:"none", background:"#eef2f9", borderRadius:99, padding:"0.18rem 0.6rem", fontWeight:600 }}>
             <Ic d={ICONS.mail} size={11} /> צור קשר
           </a>
-          <span>· קישורי החברותא באדיבות <a href="https://daf-yomi.com" target="_blank" rel="noopener noreferrer" style={{ color:"#0f766e", textDecoration:"none", fontWeight:600 }}>פורטל הדף היומי</a></span>
-          <a href="privacy.html" style={{ color:"#5f6e8e" }}>מדיניות פרטיות</a>
-          <button onClick={deleteAccount} style={{ background:"none", border:"none", color:"#8b2020", font:"inherit", cursor:"pointer", textDecoration:"underline", padding:0 }}>מחיקת חשבון</button>
+          <span>· קישורי החברותא באדיבות <a className="tap" href="https://daf-yomi.com" target="_blank" rel="noopener noreferrer" style={{ color:"#0f766e", textDecoration:"none", fontWeight:600 }}>פורטל הדף היומי</a></span>
+          <a className="tap" href="privacy.html" style={{ color:"#5f6e8e" }}>מדיניות פרטיות</a>
+          <button className="tap" onClick={deleteAccount} style={{ background:"none", border:"none", color:"#8b2020", font:"inherit", cursor:"pointer", textDecoration:"underline", padding:0 }}>מחיקת חשבון</button>
         </span>
         <span dir="ltr">{APP_VERSION}</span>
       </footer>
